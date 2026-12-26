@@ -1,0 +1,9 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Coinverida Tools",
+    "identifier": "https://tools.coinverida.com",
+    "documentationUrl": "https://tools.coinverida.com/about"
+  },
+  "entries": []
+}
