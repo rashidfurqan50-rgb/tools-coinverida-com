@@ -6,4 +6,10 @@
   <url><loc>https://tools.coinverida.com/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://tools.coinverida.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://tools.coinverida.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/blockchain-basics</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/wallets-and-keys</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/hot-vs-cold-wallets</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/market-cap-and-volume</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/stablecoins-explained</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tools.coinverida.com/guides/crypto-scam-warning-signs</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
 </urlset>
