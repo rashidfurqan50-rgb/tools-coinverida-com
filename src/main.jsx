@@ -26,7 +26,7 @@ function App() {
     setMarketState('loading');
     try {
       const ids = coins.map(c => c.id).join(',');
-      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd,eur,pkr&include_24hr_change=true`);
+      const res = await fetch(`/api/market?ids=${encodeURIComponent(ids)}&vs_currencies=usd,eur,pkr&include_24hr_change=true`);
       if (!res.ok) throw new Error('Market data is temporarily unavailable.');
       const data = await res.json();
       setMarket(coins.map(c => ({ ...c, usd: data[c.id]?.usd, change: data[c.id]?.usd_24h_change, eur: data[c.id]?.eur, pkr: data[c.id]?.pkr })).filter(c => Number.isFinite(c.usd)));
