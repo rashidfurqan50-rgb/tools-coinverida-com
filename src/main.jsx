@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Activity, ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronDown, Coins, ExternalLink, Globe2, Menu, RefreshCw, ShieldCheck, Wallet, X } from 'lucide-react';
 import './style.css';
 import ContentPage from './ContentPage.jsx';
+import GuidePage from './GuidePage.jsx';
 
 const coins = [
   { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -43,7 +44,9 @@ function App() {
   }, [selected, amount, currency]);
   const fmt = (v, c = 'USD') => new Intl.NumberFormat('en-US', { style: 'currency', currency: c, maximumFractionDigits: v < 1 ? 6 : 2 }).format(v);
 
-  const pageKey = window.location.pathname.split('/').filter(Boolean).pop() || '';
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  if (pathParts[0] === 'guides' && pathParts[1]) return <GuidePage slug={pathParts[1]} />;
+  const pageKey = pathParts.pop() || '';
   if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(pageKey)) return <ContentPage pageKey={pageKey} />;
 
   const guides = [
