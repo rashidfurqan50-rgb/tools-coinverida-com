@@ -4,6 +4,7 @@ import { Activity, ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronDown, 
 import './style.css';
 import ContentPage from './ContentPage.jsx';
 import GuidePage from './GuidePage.jsx';
+import GuidesIndex from './GuidesIndex.jsx';
 
 const coins = [
   { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -46,6 +47,7 @@ function App() {
 
   const pathParts = window.location.pathname.split('/').filter(Boolean);
   if (pathParts[0] === 'guides' && pathParts[1]) return <GuidePage slug={pathParts[1]} />;
+  if (pathParts[0] === 'guides') return <GuidesIndex />;
   const pageKey = pathParts.pop() || '';
   if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(pageKey)) return <ContentPage pageKey={pageKey} />;
 
