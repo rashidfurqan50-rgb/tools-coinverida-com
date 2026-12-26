@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Activity, ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronDown, Coins, ExternalLink, Globe2, Menu, RefreshCw, ShieldCheck, Wallet, X } from 'lucide-react';
 import './style.css';
+import ContentPage from './ContentPage.jsx';
 
 const coins = [
   { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -20,7 +21,6 @@ function App() {
   const [coinId, setCoinId] = useState('bitcoin');
   const [currency, setCurrency] = useState('usd');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeInfo, setActiveInfo] = useState('');
 
   async function loadMarket() {
     setMarketState('loading');
@@ -42,6 +42,9 @@ function App() {
     return Number(amount) * (selected[currency] || 0);
   }, [selected, amount, currency]);
   const fmt = (v, c = 'USD') => new Intl.NumberFormat('en-US', { style: 'currency', currency: c, maximumFractionDigits: v < 1 ? 6 : 2 }).format(v);
+
+  const pageKey = window.location.pathname.split('/').filter(Boolean).pop() || '';
+  if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(pageKey)) return <ContentPage pageKey={pageKey} />;
 
   const guides = [
     { title: 'Protect your wallet', desc: 'Use a unique password, enable two-factor authentication, and keep recovery phrases offline.', icon: Wallet },
@@ -89,8 +92,8 @@ function App() {
       <section className="wrap section about-section" id="about"><div className="about-icon"><Globe2 size={28}/></div><div><div className="eyebrow blue">ABOUT COINVERIDA</div><h2>Crypto information <em>for everyone.</em></h2><p>Coinverida Tools is an independent educational resource offering simple cryptocurrency utilities and general information. We aim to make common concepts easier to explore. We do not provide personalized investment, legal, or tax advice.</p></div></section>
     </main>
 
-    <footer className="footer"><div className="wrap"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Activity size={21}/></span><span><b>COINVERIDA</b><small>CRYPTO TOOLS</small></span></a><p>Understand Crypto. Stay Ahead.</p></div><div className="footer-links"><button onClick={() => setActiveInfo('About')}>About</button><button onClick={() => setActiveInfo('Contact')}>Contact</button><button onClick={() => setActiveInfo('Privacy Policy')}>Privacy</button><button onClick={() => setActiveInfo('Terms of Use')}>Terms</button><button onClick={() => setActiveInfo('Disclaimer')}>Disclaimer</button></div><p className="disclaimer">Cryptocurrency is volatile and involves risk. Information on this website is general and educational only. Always do your own research and consider seeking independent professional advice.</p><div className="copyright">© {new Date().getFullYear()} COINVERIDA. All rights reserved.</div></div></footer>
-    {activeInfo && <div className="modal-backdrop" onClick={() => setActiveInfo('')}><div className="modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setActiveInfo('')}><X/></button><h2>{activeInfo}</h2>{activeInfo === 'Contact' ? <p>For questions about this website, contact the site publisher at <strong>[Add your official contact email before launch]</strong>.</p> : activeInfo === 'Privacy Policy' ? <p>This site uses essential technical features and may request public market data from CoinGecko. Before launch, the publisher must add complete details about hosting logs, analytics, cookies, advertising partners, data retention, and contact information. Do not publish this placeholder as a final legal policy.</p> : activeInfo === 'Terms of Use' ? <p>Use this website for lawful, personal informational purposes. Market data may be delayed or unavailable. The publisher should complete jurisdiction, liability, third-party services and dispute terms before launch.</p> : activeInfo === 'Disclaimer' ? <p>All content is general educational information, not financial, investment, legal, or tax advice. Crypto assets are volatile and you may lose some or all of your money. No return is promised or guaranteed.</p> : <p>Coinverida Tools is an independent educational resource for general cryptocurrency information and simple utilities.</p>}<span className="modal-warning">Draft content — publisher details and legal review are required before launch.</span></div></div>}
+    <footer className="footer"><div className="wrap"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Activity size={21}/></span><span><b>COINVERIDA</b><small>CRYPTO TOOLS</small></span></a><p>Understand Crypto. Stay Ahead.</p></div><div className="footer-links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></div><p className="disclaimer">Cryptocurrency is volatile and involves risk. Information on this website is general and educational only. Always do your own research and consider seeking independent professional advice.</p><div className="copyright">© {new Date().getFullYear()} COINVERIDA. All rights reserved.</div></div></footer>
+
   </>;
 }
 
