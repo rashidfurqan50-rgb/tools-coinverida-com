@@ -37,6 +37,8 @@ export default function ContentPage({ pageKey }) {
   const page = pages[pageKey];
   useEffect(() => {
     document.title = (page ? page[0] : 'Contact') + ' | Coinverida Tools';
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', 'https://tools.coinverida.com/' + (pageKey ? pageKey : ''));
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', page ? page[1] : 'Contact the Coinverida Tools publisher.');
     window.scrollTo(0, 0);
