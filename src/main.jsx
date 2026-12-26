@@ -34,7 +34,7 @@ function App() {
       setMarketState('ready');
     } catch (e) { setMarketState('error'); }
   }
-  useEffect(() => { loadMarket(); }, []);
+  useEffect(() => { if (window.location.pathname === '/') loadMarket(); }, []);
 
   const selected = market.find(c => c.id === coinId);
   const converted = useMemo(() => {
