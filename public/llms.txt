@@ -1,0 +1,20 @@
+# Coinverida Tools
+
+> Coinverida Tools provides free cryptocurrency utilities and educational resources.
+
+## Website
+- [Home](https://tools.coinverida.com/): Crypto tools, indicative market snapshot, calculator, learning guides and safety information.
+- [About](https://tools.coinverida.com/about): Publisher purpose and editorial approach.
+- [Contact](https://tools.coinverida.com/contact): Contact information and corrections.
+- [Privacy Policy](https://tools.coinverida.com/privacy): Privacy and data handling.
+- [Terms of Use](https://tools.coinverida.com/terms): Website terms and market-data limitations.
+- [Financial Disclaimer](https://tools.coinverida.com/disclaimer): General financial risk notice.
+
+## Available resources
+- Crypto market tracker: indicative prices for Bitcoin, Ethereum, Solana, BNB, XRP and Dogecoin, subject to data availability.
+- Crypto calculator: estimates conversions using the latest successfully loaded market snapshot in USD, EUR and PKR.
+- Crypto basics: introductory explanations of blockchain, wallets and stablecoins.
+- Safety guide: general guidance on wallet security, suspicious links and volatility.
+
+## Important limitations
+Content is educational and informational only, not financial, investment, legal or tax advice. Market data may be delayed, incomplete or unavailable. The website does not currently publish an AI agent, MCP server or callable external agent API.
