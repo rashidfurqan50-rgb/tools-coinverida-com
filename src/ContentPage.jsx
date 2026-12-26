@@ -11,9 +11,9 @@ const pages = {
   ]],
   privacy: ['Privacy Policy', 'This policy describes information that may be processed when you use Coinverida Tools.', [
     ['Information you provide', 'The current website does not offer user accounts, newsletter registration or a message-submission form. If you email us, we receive the information in your message and use it to respond.'],
-    ['Market data requests', 'The market tracker requests public price data from CoinGecko. When your browser connects to CoinGecko, that provider may receive technical information such as your IP address and request details under its own privacy terms. The tool does not request wallet keys or exchange credentials.'],
+    ['Market data requests', 'When you use the market tracker, your browser sends a request to this website’s Cloudflare Pages Function. That function requests public price data from CoinGecko using a server-side API key stored as a Cloudflare secret. Your browser does not receive the API key and does not directly call CoinGecko through this feature. Cloudflare and CoinGecko may process technical request information, such as IP addresses and request metadata, under their respective privacy policies. The tool does not request wallet keys or exchange credentials.'],
     ['Hosting and technical data', 'The website is intended to use Cloudflare Pages. The hosting and security provider may process IP addresses and technical request data to deliver, protect and troubleshoot the website, subject to its own policies.'],
-    ['Cookies, analytics and ads', 'The current site code does not intentionally set advertising cookies, run analytics tracking or include an active advertising-network integration. If these features are added, this policy must be updated before activation.'],
+    ['Cookies, analytics and ads', 'The current site code does not intentionally set advertising cookies, run analytics tracking or include an active advertising-network integration. Cloudflare may use necessary technical mechanisms for hosting, security and service delivery. If analytics or advertising features are added, this policy must be reviewed and updated before activation.'],
     ['Sharing and retention', 'Coinverida does not sell personal information. Email correspondence is retained as reasonably needed to handle the inquiry and for applicable legal or security needs. Hosting-provider retention is governed by that provider’s policies.'],
     ['Your choices and contact', 'You may choose not to use the market-data feature or email us. For privacy questions about an email you sent, contact ' + email + '. Applicable rights depend on your location and relevant law.']
   ]],
@@ -35,12 +35,19 @@ const pages = {
 
 export default function ContentPage({ pageKey }) {
   const page = pages[pageKey];
+  const seoDescriptions = {
+    about: 'Learn about Coinverida Tools, its crypto utilities, educational resources and editorial approach.',
+    contact: 'Contact Coinverida Tools for website feedback, questions, factual corrections or privacy inquiries.',
+    privacy: 'Read how Coinverida Tools handles contact emails, market-data requests, hosting information and privacy choices.',
+    terms: 'Review the terms for using Coinverida Tools, including market-data limitations and acceptable use.',
+    disclaimer: 'Understand the financial risks and informational limitations of Coinverida Tools and its crypto calculator.'
+  };
   useEffect(() => {
     document.title = (page ? page[0] : 'Contact') + ' | Coinverida Tools';
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', 'https://tools.coinverida.com/' + (pageKey ? pageKey : ''));
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', page ? page[1] : 'Contact the Coinverida Tools publisher.');
+    if (meta) meta.setAttribute('content', seoDescriptions[pageKey] || 'Contact Coinverida Tools for help and website inquiries.');
     window.scrollTo(0, 0);
   }, [pageKey]);
   return <><header className="topbar"><a className="brand" href="/"><span className="brand-mark"><Activity size={21}/></span><span><b>COINVERIDA</b><small>CRYPTO TOOLS</small></span></a><a className="text-link" href="/">Home</a></header>
